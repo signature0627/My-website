@@ -1,0 +1,1209 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SOLARIS — Harnessing the Future of Light</title>
+  <!-- Google Fonts: Orbitron, Space Grotesk, Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@500;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            orbitron: ['Orbitron', 'sans-serif'],
+            space: ['Space Grotesk', 'sans-serif'],
+            inter: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            midnight: '#050814',
+            twilight: '#0c1633',
+            solar: {
+              gold: '#fbbf24',
+              amber: '#f59e0b',
+              orange: '#f97316',
+              cyan: '#06b6d4',
+              teal: '#14b8a6',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    :root {
+      --bg-deep: #050814;
+      --bg-mid: #0c1633;
+      --amber: #f59e0b;
+      --gold: #fbbf24;
+      --orange: #f97316;
+      --cyan: #06b6d4;
+      --teal: #14b8a6;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(180deg, #050814 0%, #091028 28%, #0c1633 58%, #101d3b 82%, #070b1a 100%);
+      color: #e2e8f0;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Top Scroll Progress Bar */
+    #scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, #06b6d4, #fbbf24, #f97316);
+      box-shadow: 0 0 12px rgba(251, 191, 36, 0.8), 0 0 24px rgba(6, 182, 212, 0.5);
+      z-index: 100;
+      transition: width 0.08s linear;
+    }
+
+    /* Glassmorphism Cards */
+    .glass-card {
+      background: rgba(12, 22, 51, 0.58);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(251, 191, 36, 0.16);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .glass-card:hover {
+      border-color: rgba(251, 191, 36, 0.42);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.55), 0 0 28px rgba(251, 191, 36, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    }
+
+    .glass-card-cyan {
+      background: rgba(10, 20, 46, 0.62);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(6, 182, 212, 0.22);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .glass-card-cyan:hover {
+      border-color: rgba(6, 182, 212, 0.55);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.55), 0 0 28px rgba(6, 182, 212, 0.16);
+    }
+
+    /* Parallax Fixed Background Stage */
+    #parallax-bg {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    #star-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0.85;
+    }
+
+    /* Ambient Glowing Nebula Blobs */
+    .nebula {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(90px);
+      opacity: 0.18;
+      pointer-events: none;
+    }
+
+    /* Floating Parallax Lanterns */
+    .lantern {
+      position: absolute;
+      will-change: transform;
+      pointer-events: none;
+    }
+
+    .lantern-orb {
+      width: 100%;
+      height: 100%;
+      border-radius: 9999px;
+      background: radial-gradient(circle at 38% 35%, #fef08a 0%, #fbbf24 35%, #f97316 70%, rgba(249, 115, 22, 0) 100%);
+      box-shadow: 0 0 24px rgba(251, 191, 36, 0.7), 0 0 60px rgba(249, 115, 22, 0.35);
+      animation: lanternPulse 4s ease-in-out infinite alternate;
+    }
+
+    .lantern-holo {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: lanternSway 6s ease-in-out infinite alternate;
+    }
+
+    @keyframes lanternPulse {
+      0% { opacity: 0.7; transform: scale(0.95); }
+      100% { opacity: 1; transform: scale(1.06); }
+    }
+
+    @keyframes lanternSway {
+      0% { transform: rotate(-6deg) translateX(-4px); }
+      100% { transform: rotate(6deg) translateX(4px); }
+    }
+
+    /* Origami Paper Airplanes */
+    .paper-plane {
+      position: absolute;
+      will-change: transform;
+      pointer-events: none;
+      filter: drop-shadow(0 0 10px rgba(6, 182, 212, 0.65));
+    }
+
+    .plane-trail {
+      position: absolute;
+      right: 78%;
+      top: 52%;
+      height: 2px;
+      border-radius: 9999px;
+      background: linear-gradient(90deg, rgba(6, 182, 212, 0) 0%, rgba(6, 182, 212, 0.35) 55%, rgba(251, 191, 36, 0.85) 100%);
+      transform-origin: right center;
+      transform: rotate(22deg);
+    }
+
+    /* Animated Solar Orb in Hero */
+    .solar-orb-wrapper {
+      position: relative;
+      width: 220px;
+      height: 220px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    @media (min-width: 768px) {
+      .solar-orb-wrapper {
+        width: 280px;
+        height: 280px;
+      }
+    }
+
+    .solar-core {
+      position: relative;
+      width: 58%;
+      height: 58%;
+      border-radius: 9999px;
+      background: radial-gradient(circle at 35% 35%, #fff7ed 0%, #fde047 22%, #f59e0b 55%, #ea580c 88%, #9a3412 100%);
+      box-shadow:
+        0 0 40px rgba(251, 191, 36, 0.8),
+        0 0 90px rgba(249, 115, 22, 0.55),
+        0 0 150px rgba(6, 182, 212, 0.22);
+      animation: coreBreathe 5s ease-in-out infinite alternate;
+      z-index: 2;
+    }
+
+    .solar-ring {
+      position: absolute;
+      border-radius: 9999px;
+      border: 1px dashed rgba(251, 191, 36, 0.45);
+      animation: spinSlow 24s linear infinite;
+    }
+
+    .solar-ring-2 {
+      position: absolute;
+      border-radius: 9999px;
+      border: 1px solid rgba(6, 182, 212, 0.35);
+      border-top-color: rgba(251, 191, 36, 0.85);
+      animation: spinReverse 16s linear infinite;
+    }
+
+    @keyframes coreBreathe {
+      0% { transform: scale(0.96); box-shadow: 0 0 36px rgba(251, 191, 36, 0.7), 0 0 80px rgba(249, 115, 22, 0.45); }
+      100% { transform: scale(1.04); box-shadow: 0 0 54px rgba(251, 191, 36, 0.95), 0 0 120px rgba(249, 115, 22, 0.65), 0 0 160px rgba(6, 182, 212, 0.28); }
+    }
+
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes spinReverse {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+
+    /* Reveal on Scroll Animations */
+    .reveal {
+      opacity: 0;
+      transform: translate3d(0, 32px, 0) scale(0.98);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+
+    /* Custom Range Sliders */
+    input[type="range"].solar-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 9999px;
+      background: linear-gradient(90deg, rgba(6, 182, 212, 0.35), rgba(251, 191, 36, 0.65));
+      outline: none;
+    }
+
+    input[type="range"].solar-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 9999px;
+      background: #fbbf24;
+      border: 2px solid #fff7ed;
+      box-shadow: 0 0 14px rgba(251, 191, 36, 0.9);
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    input[type="range"].solar-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.18);
+    }
+
+    input[type="range"].solar-slider::-moz-range-thumb {
+      width: 20px;
+      height: 20px;
+      border-radius: 9999px;
+      background: #fbbf24;
+      border: 2px solid #fff7ed;
+      box-shadow: 0 0 14px rgba(251, 191, 36, 0.9);
+      cursor: pointer;
+    }
+
+    /* Interactive Panel Stack Layer */
+    .panel-layer {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+      cursor: pointer;
+    }
+
+    .panel-layer:hover,
+    .panel-layer.active {
+      transform: translateX(10px) scale(1.02);
+      border-color: rgba(251, 191, 36, 0.85);
+      box-shadow: 0 0 24px rgba(251, 191, 36, 0.28);
+    }
+
+    /* Electron flow animation in SVG */
+    .dash-flow {
+      stroke-dasharray: 8 6;
+      animation: dashMove 1.4s linear infinite;
+    }
+
+    @keyframes dashMove {
+      from { stroke-dashoffset: 28; }
+      to { stroke-dashoffset: 0; }
+    }
+
+    /* Scroll Indicator Bounce */
+    @keyframes floatDown {
+      0%, 100% { transform: translateY(0); opacity: 0.7; }
+      50% { transform: translateY(8px); opacity: 1; }
+    }
+
+    .scroll-cue {
+      animation: floatDown 2s ease-in-out infinite;
+    }
+
+    /* Text Gradient Utilities */
+    .text-solar-gradient {
+      background: linear-gradient(135deg, #fef08a 0%, #fbbf24 35%, #f97316 70%, #06b6d4 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .text-cyan-gradient {
+      background: linear-gradient(135deg, #67e8f9 0%, #06b6d4 50%, #fbbf24 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-amber-400/30 selection:text-amber-200">
+
+  <!-- Scroll Progress Bar -->
+  <div id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Fixed Multi-Layer Parallax Background -->
+  <div id="parallax-bg" aria-hidden="true">
+    <!-- Deep Starfield & Solar Dust Canvas -->
+    <canvas id="star-canvas"></canvas>
+
+    <!-- Atmospheric Twilight-to-Dawn Nebula Glows -->
+    <div class="nebula bg-amber-500 w-96 h-96 -top-24 -left-24"></div>
+    <div class="nebula bg-cyan-500 w-[30rem] h-[30rem] top-1/3 -right-32"></div>
+    <div class="nebula bg-orange-600 w-80 h-80 bottom-12 left-1/4"></div>
+
+    <!-- Parallax Floating Lanterns Layer (populated by JS) -->
+    <div id="lantern-layer" class="absolute inset-0"></div>
+
+    <!-- Parallax Origami Paper Airplanes Layer (populated by JS) -->
+    <div id="plane-layer" class="absolute inset-0"></div>
+  </div>
+
+  <!-- Floating Minimal Navigation Bar -->
+  <header class="fixed top-3 left-0 right-0 z-50 px-4">
+    <nav class="max-w-6xl mx-auto glass-card rounded-full px-5 py-3 flex items-center justify-between">
+      <a href="#hero" class="flex items-center gap-2.5 group">
+        <span class="w-3.5 h-3.5 rounded-full bg-gradient-to-tr from-orange-500 via-amber-400 to-yellow-200 shadow-[0_0_12px_rgba(251,191,36,0.9)] group-hover:scale-125 transition-transform"></span>
+        <span class="font-orbitron font-bold tracking-widest text-sm sm:text-base text-white">SOLARIS</span>
+      </a>
+      <div class="hidden md:flex items-center gap-6 text-xs font-space uppercase tracking-wider text-slate-300">
+        <a href="#how-it-works" class="hover:text-amber-300 transition-colors">How It Works</a>
+        <a href="#anatomy" class="hover:text-amber-300 transition-colors">Panel Anatomy</a>
+        <a href="#technologies" class="hover:text-amber-300 transition-colors">Technologies</a>
+        <a href="#estimator" class="hover:text-amber-300 transition-colors">Estimator</a>
+        <a href="#future" class="hover:text-amber-300 transition-colors">Future</a>
+      </div>
+      <a href="#estimator" class="px-4 py-1.5 rounded-full text-xs font-space font-semibold bg-gradient-to-r from-amber-500 to-orange-500 text-slate-950 shadow-[0_0_18px_rgba(245,158,11,0.45)] hover:shadow-[0_0_24px_rgba(251,191,36,0.75)] hover:scale-105 transition-all">
+        Calculate Output
+      </a>
+    </nav>
+  </header>
+
+  <!-- Main Content -->
+  <main class="relative z-10">
+
+    <!-- 1. HERO SECTION -->
+    <section id="hero" class="min-h-screen flex flex-col items-center justify-center px-6 pt-28 pb-16 text-center">
+      <div class="max-w-5xl mx-auto flex flex-col items-center">
+        <!-- Animated Solar Orb Graphic -->
+        <div class="solar-orb-wrapper mb-8 reveal visible">
+          <div class="solar-ring w-full h-full"></div>
+          <div class="solar-ring-2 w-[82%] h-[82%]"></div>
+          <div class="solar-core"></div>
+        </div>
+
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-card-cyan text-xs font-space uppercase tracking-widest text-cyan-300 mb-6 reveal visible reveal-delay-1">
+          <span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span>
+          Clean Photon Architecture • Solarpunk Era
+        </div>
+
+        <h1 class="font-orbitron font-extrabold text-4xl sm:text-5xl md:text-6xl lg:text-7xl tracking-tight leading-tight mb-6 reveal visible reveal-delay-1">
+          <span class="text-solar-gradient">SOLARIS</span><br />
+          <span class="text-white text-2xl sm:text-3xl md:text-5xl font-bold">Harnessing the Future of Light</span>
+        </h1>
+
+        <p class="max-w-2xl text-slate-300 text-base sm:text-lg leading-relaxed mb-10 reveal visible reveal-delay-2">
+          Every hour, the Sun delivers more energy to Earth than humanity uses in an entire year. Explore how next-generation photovoltaic panels transform silent beams of starlight into clean, abundant electricity for a glowing tomorrow.
+        </p>
+
+        <div class="flex flex-wrap items-center justify-center gap-4 mb-14 reveal visible reveal-delay-3">
+          <a href="#how-it-works" class="px-7 py-3.5 rounded-full font-space font-semibold text-sm bg-gradient-to-r from-amber-400 via-amber-500 to-orange-500 text-slate-950 shadow-[0_0_28px_rgba(245,158,11,0.5)] hover:shadow-[0_0_38px_rgba(251,191,36,0.85)] hover:-translate-y-0.5 transition-all">
+            Explore the Science
+          </a>
+          <a href="#anatomy" class="px-7 py-3.5 rounded-full font-space font-semibold text-sm glass-card text-white hover:text-amber-300 hover:-translate-y-0.5 transition-all">
+            Inspect a Solar Panel
+          </a>
+        </div>
+
+        <!-- Quick Hero Metrics -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 w-full max-w-3xl mb-12 reveal visible reveal-delay-3">
+          <div class="glass-card rounded-2xl p-4">
+            <div class="font-orbitron text-2xl font-bold text-amber-300">173,000 TW</div>
+            <div class="text-xs text-slate-400 mt-1">Solar power hitting Earth continuously</div>
+          </div>
+          <div class="glass-card rounded-2xl p-4">
+            <div class="font-orbitron text-2xl font-bold text-cyan-300">25–30+ Yrs</div>
+            <div class="text-xs text-slate-400 mt-1">Average modern panel lifespan</div>
+          </div>
+          <div class="glass-card rounded-2xl p-4">
+            <div class="font-orbitron text-2xl font-bold text-orange-300">Zero Emissions</div>
+            <div class="text-xs text-slate-400 mt-1">Silent, solid-state clean generation</div>
+          </div>
+        </div>
+
+        <!-- Smooth Scroll Indicator -->
+        <a href="#how-it-works" class="scroll-cue flex flex-col items-center gap-2 text-xs font-space uppercase tracking-widest text-slate-400 hover:text-amber-300 transition-colors">
+          <span>Scroll to Discover</span>
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+          </svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- 2. HOW SOLAR ENERGY WORKS (Interactive Visual Guide) -->
+    <section id="how-it-works" class="py-24 px-6">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center max-w-3xl mx-auto mb-14 reveal">
+          <p class="font-space text-xs uppercase tracking-[0.25em] text-cyan-400 mb-3">Photovoltaic (PV) Effect</p>
+          <h2 class="font-orbitron text-3xl sm:text-4xl font-bold text-white mb-4">How Solar Energy Works</h2>
+          <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+            Click through each step below to trace the journey of a single particle of sunlight—from crossing 93 million miles of space to powering your home and feeding the smart grid.
+          </p>
+        </div>
+
+        <!-- Interactive Animated Diagram -->
+        <div class="glass-card rounded-3xl p-6 sm:p-8 mb-8 reveal">
+          <div class="w-full overflow-x-auto pb-2">
+            <svg viewBox="0 0 920 200" class="w-full min-w-[680px] h-auto" role="img" aria-label="Interactive Solar Energy Flow Diagram">
+              <!-- Connecting Flow Lines -->
+              <line x1="125" y1="100" x2="275" y2="100" stroke="#fbbf24" stroke-width="3" class="dash-flow" opacity="0.7" />
+              <line x1="305" y1="100" x2="455" y2="100" stroke="#f97316" stroke-width="3" class="dash-flow" opacity="0.7" />
+              <line x1="485" y1="100" x2="635" y2="100" stroke="#06b6d4" stroke-width="3" class="dash-flow" opacity="0.7" />
+              <line x1="665" y1="100" x2="805" y2="100" stroke="#14b8a6" stroke-width="3" class="dash-flow" opacity="0.7" />
+
+              <!-- Step 1: Photons -->
+              <g class="flow-node cursor-pointer" data-step="0" transform="translate(90, 100)">
+                <circle r="44" fill="rgba(251,191,36,0.14)" stroke="#fbbf24" stroke-width="2" />
+                <circle r="18" fill="#fbbf24" />
+                <g stroke="#fde047" stroke-width="2.5" stroke-linecap="round">
+                  <line x1="0" y1="-26" x2="0" y2="-34" />
+                  <line x1="0" y1="26" x2="0" y2="34" />
+                  <line x1="-26" y1="0" x2="-34" y2="0" />
+                  <line x1="26" y1="0" x2="34" y2="0" />
+                </g>
+                <text y="68" text-anchor="middle" fill="#fef08a" font-family="Space Grotesk" font-size="13" font-weight="600">1. Photons</text>
+              </g>
+
+              <!-- Step 2: Silicon Cell -->
+              <g class="flow-node cursor-pointer" data-step="1" transform="translate(275, 100)">
+                <circle r="44" fill="rgba(249,115,22,0.12)" stroke="#f97316" stroke-width="2" />
+                <rect x="-24" y="-18" width="48" height="36" rx="4" fill="#0f172a" stroke="#38bdf8" stroke-width="1.8" />
+                <line x1="-8" y1="-18" x2="-8" y2="18" stroke="#38bdf8" stroke-width="1" opacity="0.6" />
+                <line x1="8" y1="-18" x2="8" y2="18" stroke="#38bdf8" stroke-width="1" opacity="0.6" />
+                <line x1="-24" y1="0" x2="24" y2="0" stroke="#fbbf24" stroke-width="1.5" opacity="0.8" />
+                <text y="68" text-anchor="middle" fill="#fdba74" font-family="Space Grotesk" font-size="13" font-weight="600">2. Silicon Cell</text>
+              </g>
+
+              <!-- Step 3: Electrons (DC) -->
+              <g class="flow-node cursor-pointer" data-step="2" transform="translate(460, 100)">
+                <circle r="44" fill="rgba(251,191,36,0.12)" stroke="#f59e0b" stroke-width="2" />
+                <polygon points="-6,-22 10,-2 0,-2 6,22 -10,2 0,2" fill="#fbbf24" />
+                <text y="68" text-anchor="middle" fill="#fde68a" font-family="Space Grotesk" font-size="13" font-weight="600">3. Electrons (DC)</text>
+              </g>
+
+              <!-- Step 4: Inverter (AC) -->
+              <g class="flow-node cursor-pointer" data-step="3" transform="translate(645, 100)">
+                <circle r="44" fill="rgba(6,182,212,0.14)" stroke="#06b6d4" stroke-width="2" />
+                <path d="M -22 0 Q -11 -22 0 0 T 22 0" fill="none" stroke="#67e8f9" stroke-width="3.5" stroke-linecap="round" />
+                <text y="68" text-anchor="middle" fill="#67e8f9" font-family="Space Grotesk" font-size="13" font-weight="600">4. Inverter (AC)</text>
+              </g>
+
+              <!-- Step 5: Smart Home & Grid -->
+              <g class="flow-node cursor-pointer" data-step="4" transform="translate(825, 100)">
+                <circle r="44" fill="rgba(20,184,166,0.14)" stroke="#14b8a6" stroke-width="2" />
+                <path d="M -22 4 L 0 -18 L 22 4 L 16 4 L 16 20 L -16 20 L -16 4 Z" fill="none" stroke="#5eead4" stroke-width="2.5" stroke-linejoin="round" />
+                <rect x="-5" y="7" width="10" height="13" fill="#14b8a6" opacity="0.7" />
+                <text y="68" text-anchor="middle" fill="#5eead4" font-family="Space Grotesk" font-size="13" font-weight="600">5. Home &amp; Grid</text>
+              </g>
+            </svg>
+          </div>
+
+          <!-- Step Selector Buttons -->
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 mt-6">
+            <button type="button" class="step-btn px-3 py-2 rounded-xl text-xs font-space font-semibold border border-amber-400/60 bg-amber-400/15 text-amber-200 transition-all" data-step="0">01. Photons</button>
+            <button type="button" class="step-btn px-3 py-2 rounded-xl text-xs font-space font-semibold border border-white/10 bg-white/5 text-slate-300 hover:border-amber-400/40 transition-all" data-step="1">02. Silicon Cell</button>
+            <button type="button" class="step-btn px-3 py-2 rounded-xl text-xs font-space font-semibold border border-white/10 bg-white/5 text-slate-300 hover:border-amber-400/40 transition-all" data-step="2">03. DC Current</button>
+            <button type="button" class="step-btn px-3 py-2 rounded-xl text-xs font-space font-semibold border border-white/10 bg-white/5 text-slate-300 hover:border-cyan-400/40 transition-all" data-step="3">04. AC Inverter</button>
+            <button type="button" class="step-btn px-3 py-2 rounded-xl text-xs font-space font-semibold border border-white/10 bg-white/5 text-slate-300 hover:border-teal-400/40 transition-all col-span-2 sm:col-span-1" data-step="4">05. Smart Grid</button>
+          </div>
+
+          <!-- Active Step Description Panel -->
+          <div id="step-detail" class="mt-6 p-5 sm:p-6 rounded-2xl bg-slate-950/60 border border-white/10 flex flex-col md:flex-row md:items-center gap-4">
+            <div class="flex-shrink-0 w-12 h-12 rounded-2xl bg-amber-400/15 border border-amber-400/40 flex items-center justify-center font-orbitron font-bold text-amber-300" id="step-num">01</div>
+            <div>
+              <h3 class="font-space font-bold text-lg text-white mb-1" id="step-title">Sunlight Arrives as Photons</h3>
+              <p class="text-slate-300 text-sm leading-relaxed" id="step-desc">
+                Sunlight is made of tiny packets of electromagnetic energy called photons. When these photons strike the anti-reflective glass surface of a solar panel, they pass into the semiconductor layer beneath.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. ANATOMY OF A SOLAR PANEL (Interactive Layer Explorer) -->
+    <section id="anatomy" class="py-24 px-6">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center max-w-3xl mx-auto mb-14 reveal">
+          <p class="font-space text-xs uppercase tracking-[0.25em] text-amber-400 mb-3">Structural Engineering</p>
+          <h2 class="font-orbitron text-3xl sm:text-4xl font-bold text-white mb-4">Anatomy of a Solar Panel</h2>
+          <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+            A modern photovoltaic module is a precision sandwich of six engineered layers built to withstand decades of hail, UV radiation, and extreme temperatures. Click any layer to inspect it.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <!-- Interactive Stacked Layers Visual -->
+          <div class="lg:col-span-6 space-y-3 reveal">
+            <div class="panel-layer active glass-card rounded-2xl px-5 py-4 border-l-4 border-l-sky-300 flex items-center justify-between" data-layer="0">
+              <div>
+                <div class="font-space font-bold text-white text-sm sm:text-base">1. Tempered Anti-Reflective Glass</div>
+                <div class="text-xs text-slate-400">3.2 mm high-transparency armor</div>
+              </div>
+              <span class="text-xs font-orbitron text-sky-300">TOP</span>
+            </div>
+            <div class="panel-layer glass-card rounded-2xl px-5 py-4 border-l-4 border-l-amber-300 flex items-center justify-between" data-layer="1">
+              <div>
+                <div class="font-space font-bold text-white text-sm sm:text-base">2. Encapsulant (EVA Film)</div>
+                <div class="text-xs text-slate-400">Thermal &amp; moisture cushion</div>
+              </div>
+              <span class="text-xs font-orbitron text-amber-300">L2</span>
+            </div>
+            <div class="panel-layer glass-card rounded-2xl px-5 py-4 border-l-4 border-l-cyan-400 flex items-center justify-between" data-layer="2">
+              <div>
+                <div class="font-space font-bold text-white text-sm sm:text-base">3. Monocrystalline Silicon Cells</div>
+                <div class="text-xs text-slate-400">The photovoltaic power core</div>
+              </div>
+              <span class="text-xs font-orbitron text-cyan-300">CORE</span>
+            </div>
+            <div class="panel-layer glass-card rounded-2xl px-5 py-4 border-l-4 border-l-slate-300 flex items-center justify-between" data-layer="3">
+              <div>
+                <div class="font-space font-bold text-white text-sm sm:text-base">4. Protective Back Sheet</div>
+                <div class="text-xs text-slate-400">UV &amp; electrical insulation</div>
+              </div>
+              <span class="text-xs font-orbitron text-slate-300">L4</span>
+            </div>
+            <div class="panel-layer glass-card rounded-2xl px-5 py-4 border-l-4 border-l-orange-400 flex items-center justify-between" data-layer="4">
+              <div>
+                <div class="font-space font-bold text-white text-sm sm:text-base">5. Anodized Aluminum Frame</div>
+                <div class="text-xs text-slate-400">Lightweight structural rigidity</div>
+              </div>
+              <span class="text-xs font-orbitron text-orange-300">FRAME</span>
+            </div>
+            <div class="panel-layer glass-card rounded-2xl px-5 py-4 border-l-4 border-l-teal-400 flex items-center justify-between" data-layer="5">
+              <div>
+                <div class="font-space font-bold text-white text-sm sm:text-base">6. Junction Box &amp; Bypass Diodes</div>
+                <div class="text-xs text-slate-400">Weatherproof output &amp; safety</div>
+              </div>
+              <span class="text-xs font-orbitron text-teal-300">OUT</span>
+            </div>
+          </div>
+
+          <!-- Layer Details Inspector Card -->
+          <div class="lg:col-span-6 reveal reveal-delay-1">
+            <div class="glass-card-cyan rounded-3xl p-7 sm:p-9 relative overflow-hidden">
+              <div class="absolute -top-16 -right-16 w-48 h-48 rounded-full bg-cyan-500/10 blur-2xl"></div>
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs font-orbitron text-amber-300 mb-5" id="layer-badge">
+                LAYER 01 / 06
+              </div>
+              <h3 class="font-orbitron font-bold text-2xl sm:text-3xl text-white mb-4" id="layer-title">Tempered Anti-Reflective Glass</h3>
+              <p class="text-slate-300 text-sm sm:text-base leading-relaxed mb-6" id="layer-desc">
+                The outer shield is engineered from low-iron tempered glass coated with an anti-reflective nano-layer. It lets over 91% of incoming photons through while defending the delicate cells beneath from hailstones, heavy snow, and windblown debris.
+              </p>
+              <div class="grid grid-cols-2 gap-4 pt-5 border-t border-white/10">
+                <div>
+                  <div class="text-xs uppercase tracking-wider text-slate-400 font-space">Primary Role</div>
+                  <div class="text-sm font-semibold text-white mt-1" id="layer-role">Impact Armor &amp; Light Capture</div>
+                </div>
+                <div>
+                  <div class="text-xs uppercase tracking-wider text-slate-400 font-space">Key Advantage</div>
+                  <div class="text-sm font-semibold text-cyan-300 mt-1" id="layer-stat">~91.5% Light Transmission</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. TYPES OF SOLAR TECHNOLOGIES -->
+    <section id="technologies" class="py-24 px-6">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center max-w-3xl mx-auto mb-14 reveal">
+          <p class="font-space text-xs uppercase tracking-[0.25em] text-orange-400 mb-3">Cell Architectures</p>
+          <h2 class="font-orbitron text-3xl sm:text-4xl font-bold text-white mb-4">Types of Solar Technologies</h2>
+          <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+            Not all solar panels are built alike. From sleek black rooftop monocrystalline modules to emerging perovskite tandem cells pushing efficiency limits, each technology serves a distinct role.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Monocrystalline -->
+          <div class="glass-card rounded-3xl p-7 reveal">
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-3 py-1 rounded-full bg-amber-400/15 text-amber-300 text-xs font-space font-semibold">Most Popular</span>
+              <span class="font-orbitron text-lg font-bold text-amber-300">20–23%</span>
+            </div>
+            <h3 class="font-orbitron text-xl font-bold text-white mb-2">Monocrystalline Silicon</h3>
+            <p class="text-slate-300 text-sm leading-relaxed mb-5">
+              Cut from a single continuous silicon crystal, giving electrons more room to move. Sleek dark-black aesthetics, highest commercial rooftop efficiency, and superior performance in limited spaces.
+            </p>
+            <div class="grid grid-cols-2 gap-3 text-xs border-t border-white/10 pt-4 text-slate-300">
+              <div><span class="text-slate-500 block">Lifespan</span><strong class="text-white">25–30+ years</strong></div>
+              <div><span class="text-slate-500 block">Best Use Case</span><strong class="text-white">Homes &amp; Urban Roofs</strong></div>
+            </div>
+          </div>
+
+          <!-- Polycrystalline -->
+          <div class="glass-card rounded-3xl p-7 reveal reveal-delay-1">
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-3 py-1 rounded-full bg-cyan-400/15 text-cyan-300 text-xs font-space font-semibold">Budget Friendly</span>
+              <span class="font-orbitron text-lg font-bold text-cyan-300">15–17%</span>
+            </div>
+            <h3 class="font-orbitron text-xl font-bold text-white mb-2">Polycrystalline Silicon</h3>
+            <p class="text-slate-300 text-sm leading-relaxed mb-5">
+              Manufactured by melting multiple silicon fragments together, resulting in a recognizable speckled blue appearance. Lower manufacturing cost with reliable output for larger open installations.
+            </p>
+            <div class="grid grid-cols-2 gap-3 text-xs border-t border-white/10 pt-4 text-slate-300">
+              <div><span class="text-slate-500 block">Lifespan</span><strong class="text-white">22–25 years</strong></div>
+              <div><span class="text-slate-500 block">Best Use Case</span><strong class="text-white">Large Ground Arrays</strong></div>
+            </div>
+          </div>
+
+          <!-- Thin-Film -->
+          <div class="glass-card rounded-3xl p-7 reveal">
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-3 py-1 rounded-full bg-teal-400/15 text-teal-300 text-xs font-space font-semibold">Flexible &amp; Light</span>
+              <span class="font-orbitron text-lg font-bold text-teal-300">10–14%</span>
+            </div>
+            <h3 class="font-orbitron text-xl font-bold text-white mb-2">Thin-Film (CdTe / CIGS)</h3>
+            <p class="text-slate-300 text-sm leading-relaxed mb-5">
+              Ultra-thin photovoltaic layers deposited onto glass, metal, or flexible plastic. Lightweight, bendable, and less affected by high heat or partial shading compared to rigid silicon panels.
+            </p>
+            <div class="grid grid-cols-2 gap-3 text-xs border-t border-white/10 pt-4 text-slate-300">
+              <div><span class="text-slate-500 block">Lifespan</span><strong class="text-white">15–20 years</strong></div>
+              <div><span class="text-slate-500 block">Best Use Case</span><strong class="text-white">Curved Roofs &amp; Mobility</strong></div>
+            </div>
+          </div>
+
+          <!-- Perovskite Tandem -->
+          <div class="glass-card-cyan rounded-3xl p-7 reveal reveal-delay-1">
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-3 py-1 rounded-full bg-orange-400/15 text-orange-300 text-xs font-space font-semibold">Next-Gen Frontier</span>
+              <span class="font-orbitron text-lg font-bold text-orange-300">28–33%+</span>
+            </div>
+            <h3 class="font-orbitron text-xl font-bold text-white mb-2">Perovskite-Silicon Tandem</h3>
+            <p class="text-slate-300 text-sm leading-relaxed mb-5">
+              Stacks a translucent perovskite crystal layer above a silicon cell to capture different wavelengths of the light spectrum simultaneously—shattering traditional single-junction efficiency limits.
+            </p>
+            <div class="grid grid-cols-2 gap-3 text-xs border-t border-white/10 pt-4 text-slate-300">
+              <div><span class="text-slate-500 block">Status</span><strong class="text-white">Scaling Commercial</strong></div>
+              <div><span class="text-slate-500 block">Best Use Case</span><strong class="text-white">High-Density Future Grids</strong></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. INTERACTIVE SOLAR POTENTIAL ESTIMATOR -->
+    <section id="estimator" class="py-24 px-6">
+      <div class="max-w-5xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+          <p class="font-space text-xs uppercase tracking-[0.25em] text-cyan-400 mb-3">Live Simulation</p>
+          <h2 class="font-orbitron text-3xl sm:text-4xl font-bold text-white mb-4">Solar Potential Estimator</h2>
+          <p class="text-slate-300 text-sm sm:text-base">
+            Adjust the sliders to model your own solar array and see estimated energy production, annual savings, and carbon offset in real time.
+          </p>
+        </div>
+
+        <div class="glass-card rounded-3xl p-6 sm:p-10 reveal">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <!-- Sliders -->
+            <div class="lg:col-span-6 space-y-7">
+              <div>
+                <div class="flex justify-between text-sm mb-2">
+                  <label for="sun-hours" class="font-space font-medium text-slate-200">Daily Peak Sunlight Hours</label>
+                  <span id="sun-hours-val" class="font-orbitron font-bold text-amber-300">5.5 hrs</span>
+                </div>
+                <input id="sun-hours" type="range" min="2" max="9" step="0.5" value="5.5" class="solar-slider" />
+                <div class="flex justify-between text-[11px] text-slate-500 mt-1">
+                  <span>2 hrs (Cloudy)</span>
+                  <span>9 hrs (Desert)</span>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex justify-between text-sm mb-2">
+                  <label for="panel-count" class="font-space font-medium text-slate-200">Number of Panels (400W avg)</label>
+                  <span id="panel-count-val" class="font-orbitron font-bold text-cyan-300">12 panels</span>
+                </div>
+                <input id="panel-count" type="range" min="4" max="40" step="1" value="12" class="solar-slider" />
+                <div class="flex justify-between text-[11px] text-slate-500 mt-1">
+                  <span>4 panels (Small)</span>
+                  <span>40 panels (Estate)</span>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex justify-between text-sm mb-2">
+                  <label for="panel-eff" class="font-space font-medium text-slate-200">Panel Efficiency Factor</label>
+                  <span id="panel-eff-val" class="font-orbitron font-bold text-orange-300">21%</span>
+                </div>
+                <input id="panel-eff" type="range" min="15" max="30" step="1" value="21" class="solar-slider" />
+                <div class="flex justify-between text-[11px] text-slate-500 mt-1">
+                  <span>15% (Poly)</span>
+                  <span>30% (Perovskite)</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Live Outputs -->
+            <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-4">
+              <div class="p-5 rounded-2xl bg-slate-950/65 border border-amber-400/25 flex items-center justify-between">
+                <div>
+                  <div class="text-xs font-space uppercase tracking-wider text-slate-400">Daily Output</div>
+                  <div class="font-orbitron text-2xl sm:text-3xl font-bold text-amber-300 mt-1" id="out-daily">22.4 kWh</div>
+                </div>
+                <div class="text-xs text-slate-400 text-right hidden sm:block">Clean DC→AC<br/>estimated yield</div>
+              </div>
+
+              <div class="p-5 rounded-2xl bg-slate-950/65 border border-cyan-400/25 flex items-center justify-between">
+                <div>
+                  <div class="text-xs font-space uppercase tracking-wider text-slate-400">Annual Savings</div>
+                  <div class="font-orbitron text-2xl sm:text-3xl font-bold text-cyan-300 mt-1" id="out-savings">$1,226</div>
+                </div>
+                <div class="text-xs text-slate-400 text-right hidden sm:block">Based on $0.15/kWh<br/>utility average</div>
+              </div>
+
+              <div class="p-5 rounded-2xl bg-slate-950/65 border border-teal-400/25 flex items-center justify-between">
+                <div>
+                  <div class="text-xs font-space uppercase tracking-wider text-slate-400">CO₂ Offset / Year</div>
+                  <div class="font-orbitron text-2xl sm:text-3xl font-bold text-teal-300 mt-1" id="out-co2">3.4 tons</div>
+                </div>
+                <div class="text-xs text-slate-400 text-right hidden sm:block">≈ <span id="out-trees">156</span> trees<br/>planted annually</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. THE FUTURE OF SOLAR (Solarpunk Vision) -->
+    <section id="future" class="py-24 px-6">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center max-w-3xl mx-auto mb-14 reveal">
+          <p class="font-space text-xs uppercase tracking-[0.25em] text-amber-400 mb-3">Solarpunk Vision</p>
+          <h2 class="font-orbitron text-3xl sm:text-4xl font-bold text-white mb-4">The Future of Solar</h2>
+          <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+            Solar technology is evolving far beyond flat rooftop rectangles—merging seamlessly with architecture, agriculture, and orbital infrastructure.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div class="glass-card rounded-3xl p-6 reveal">
+            <div class="w-11 h-11 rounded-2xl bg-amber-400/15 border border-amber-400/35 flex items-center justify-center mb-4 text-amber-300">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+              </svg>
+            </div>
+            <h3 class="font-space font-bold text-lg text-white mb-2">Bifacial Panels</h3>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              Dual-sided glass panels capture direct sunlight on top and reflected albedo light from the ground below, boosting yield by up to 20–30%.
+            </p>
+          </div>
+
+          <div class="glass-card rounded-3xl p-6 reveal reveal-delay-1">
+            <div class="w-11 h-11 rounded-2xl bg-teal-400/15 border border-teal-400/35 flex items-center justify-center mb-4 text-teal-300">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 22V12m0 0C12 7 7 4 3 4c0 5 3 8 9 8zm0 0c0-5 5-8 9-8 0 5-3 8-9 8z" />
+              </svg>
+            </div>
+            <h3 class="font-space font-bold text-lg text-white mb-2">Agrivoltaics</h3>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              Elevated solar canopies shelter shade-loving crops and reduce water evaporation while simultaneously harvesting clean power over farmland.
+            </p>
+          </div>
+
+          <div class="glass-card rounded-3xl p-6 reveal reveal-delay-2">
+            <div class="w-11 h-11 rounded-2xl bg-cyan-400/15 border border-cyan-400/35 flex items-center justify-center mb-4 text-cyan-300">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h12a2 2 0 012 2v12a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM4 12h16M12 4v16" />
+              </svg>
+            </div>
+            <h3 class="font-space font-bold text-lg text-white mb-2">Solar Windows &amp; Skins</h3>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              Transparent photovoltaic glass turns skyscraper facades and smart windows into vertical energy generators without altering natural light.
+            </p>
+          </div>
+
+          <div class="glass-card rounded-3xl p-6 reveal reveal-delay-3">
+            <div class="w-11 h-11 rounded-2xl bg-orange-400/15 border border-orange-400/35 flex items-center justify-center mb-4 text-orange-300">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="4" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2 12h4m12 0h4M12 2v4m0 12v4" />
+              </svg>
+            </div>
+            <h3 class="font-space font-bold text-lg text-white mb-2">Space-Based Solar</h3>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              Orbital solar arrays collect uninterrupted, unfiltered sunlight 24/7 above Earth’s atmosphere and beam energy safely via microwave relays.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 7. FOOTER -->
+  <footer class="relative z-10 border-t border-white/10 bg-slate-950/60 backdrop-blur-md py-12 px-6">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6">
+      <div class="text-center sm:text-left">
+        <div class="flex items-center justify-center sm:justify-start gap-2 mb-2">
+          <span class="w-3 h-3 rounded-full bg-amber-400 shadow-[0_0_10px_rgba(251,191,36,0.9)]"></span>
+          <span class="font-orbitron font-bold tracking-widest text-white">SOLARIS</span>
+        </div>
+        <p class="text-xs text-slate-400 max-w-md">
+          Clean, silent, and abundant. Powered by the physics of light and engineered for a luminous future.
+        </p>
+      </div>
+      <a href="#hero" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full glass-card text-xs font-space font-semibold text-amber-300 hover:bg-amber-400/10 hover:-translate-y-0.5 transition-all">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
+        </svg>
+        Back to Top
+      </a>
+    </div>
+  </footer>
+
+  <script>
+    /* ----------------------------------------------------
+     * 1. STARFIELD & SOLAR PARTICLE DUST CANVAS
+     * ---------------------------------------------------- */
+    const starCanvas = document.getElementById('star-canvas');
+    const ctx = starCanvas.getContext('2d');
+    let stars = [];
+
+    function resizeStarCanvas() {
+      starCanvas.width = window.innerWidth;
+      starCanvas.height = window.innerHeight;
+      stars = Array.from({ length: Math.min(110, Math.floor(window.innerWidth / 12)) }, () => ({
+        x: Math.random() * starCanvas.width,
+        y: Math.random() * starCanvas.height,
+        r: Math.random() * 1.6 + 0.3,
+        alpha: Math.random() * 0.7 + 0.2,
+        speed: Math.random() * 0.08 + 0.02,
+        hue: Math.random() > 0.72 ? '#fde68a' : (Math.random() > 0.5 ? '#67e8f9' : '#e2e8f0')
+      }));
+    }
+
+    function drawStars() {
+      ctx.clearRect(0, 0, starCanvas.width, starCanvas.height);
+      const scrollY = window.scrollY;
+      for (const s of stars) {
+        const py = (s.y - scrollY * s.speed) % starCanvas.height;
+        const drawY = py < 0 ? py + starCanvas.height : py;
+        ctx.globalAlpha = s.alpha;
+        ctx.fillStyle = s.hue;
+        ctx.beginPath();
+        ctx.arc(s.x, drawY, s.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+    }
+
+    resizeStarCanvas();
+    window.addEventListener('resize', resizeStarCanvas);
+
+    /* ----------------------------------------------------
+     * 2. PARALLAX FLOATING LANTERNS & ORIGAMI PAPER PLANES
+     * ---------------------------------------------------- */
+    const lanternLayer = document.getElementById('lantern-layer');
+    const planeLayer = document.getElementById('plane-layer');
+
+    const lanternConfigs = [
+      { x: 8,  y: 18, size: 36, depth: 0.22, type: 'orb',  delay: 0 },
+      { x: 86, y: 24, size: 42, depth: 0.16, type: 'holo', delay: 1.2 },
+      { x: 16, y: 58, size: 28, depth: 0.32, type: 'holo', delay: 0.6 },
+      { x: 76, y: 66, size: 48, depth: 0.14, type: 'orb',  delay: 2.1 },
+      { x: 48, y: 38, size: 22, depth: 0.28, type: 'orb',  delay: 1.5 },
+      { x: 92, y: 82, size: 32, depth: 0.26, type: 'holo', delay: 0.4 },
+      { x: 5,  y: 88, size: 40, depth: 0.18, type: 'orb',  delay: 2.8 },
+      { x: 62, y: 12, size: 24, depth: 0.36, type: 'holo', delay: 1.9 },
+    ];
+
+    const lanternEls = lanternConfigs.map((cfg) => {
+      const el = document.createElement('div');
+      el.className = 'lantern';
+      el.style.left = `${cfg.x}vw`;
+      el.style.top = `${cfg.y}vh`;
+      el.style.width = `${cfg.size}px`;
+      el.style.height = `${cfg.size}px`;
+
+      if (cfg.type === 'orb') {
+        el.innerHTML = `<div class="lantern-orb" style="animation-delay:${cfg.delay}s"></div>`;
+      } else {
+        el.innerHTML = `
+          <div class="lantern-holo" style="animation-delay:${cfg.delay}s">
+            <svg viewBox="0 0 40 48" class="w-full h-full drop-shadow-[0_0_12px_rgba(251,191,36,0.75)]">
+              <polygon points="20,2 36,14 32,36 20,44 8,36 4,14" fill="rgba(251,191,36,0.18)" stroke="#fbbf24" stroke-width="1.5"/>
+              <polygon points="20,10 29,18 26,32 20,37 14,32 11,18" fill="rgba(254,240,138,0.45)"/>
+              <line x1="20" y1="2" x2="20" y2="44" stroke="#fde68a" stroke-width="0.9" opacity="0.7"/>
+            </svg>
+          </div>`;
+      }
+      lanternLayer.appendChild(el);
+      return { el, cfg };
+    });
+
+    const planeConfigs = [
+      { startX: -12, startY: 22, speedX: 0.08, speedY: -0.025, scale: 1.0,  color: '#67e8f9', trail: 95 },
+      { startX: -30, startY: 62, speedX: 0.11, speedY: -0.032, scale: 0.85, color: '#fbbf24', trail: 80 },
+      { startX: 15,  startY: 85, speedX: 0.06, speedY: -0.022, scale: 1.15, color: '#5eead4', trail: 110 },
+      { startX: -50, startY: 42, speedX: 0.09, speedY: -0.028, scale: 0.72, color: '#fdba74', trail: 68 },
+    ];
+
+    const planeEls = planeConfigs.map((cfg) => {
+      const el = document.createElement('div');
+      el.className = 'paper-plane';
+      el.style.left = `${cfg.startX}vw`;
+      el.style.top = `${cfg.startY}vh`;
+      el.innerHTML = `
+        <div class="relative flex items-center" style="transform: scale(${cfg.scale})">
+          <div class="plane-trail" style="width:${cfg.trail}px"></div>
+          <svg viewBox="0 0 64 40" class="w-12 h-8 sm:w-14 sm:h-9" style="transform: rotate(-18deg)">
+            <polygon points="62,6 2,18 24,24" fill="${cfg.color}" fill-opacity="0.88"/>
+            <polygon points="62,6 24,24 28,36" fill="#0c1633" fill-opacity="0.7" stroke="${cfg.color}" stroke-width="1"/>
+            <polygon points="62,6 28,36 36,24" fill="${cfg.color}" fill-opacity="0.5"/>
+          </svg>
+        </div>`;
+      planeLayer.appendChild(el);
+      return { el, cfg };
+    });
+
+    /* Smooth Scroll-Linked Animation Loop */
+    let currentScroll = 0;
+    let time = 0;
+    const progressBar = document.getElementById('scroll-progress');
+
+    function updateParallax() {
+      time += 0.01;
+      const targetScroll = window.scrollY;
+      currentScroll += (targetScroll - currentScroll) * 0.1;
+
+      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      const pct = Math.min(100, (targetScroll / maxScroll) * 100);
+      progressBar.style.width = `${pct}%`;
+
+      // Update Starfield
+      drawStars();
+
+      // Move Lanterns upward & gently sway
+      lanternEls.forEach(({ el, cfg }, i) => {
+        const yOffset = -((currentScroll * cfg.depth) % (window.innerHeight + 120));
+        const swayX = Math.sin(time * 0.9 + i * 1.7) * 14;
+        const floatY = Math.cos(time * 0.7 + i) * 10;
+        el.style.transform = `translate3d(${swayX}px, ${yOffset + floatY}px, 0)`;
+      });
+
+      // Glide Paper Airplanes diagonally across screen
+      planeEls.forEach(({ el, cfg }, i) => {
+        const travelX = (currentScroll * cfg.speedX + (time * 8 + i * 30)) % 145;
+        const travelY = currentScroll * cfg.speedY - (Math.sin(time * 0.8 + i) * 12);
+        el.style.transform = `translate3d(${travelX}vw, ${travelY}px, 0)`;
+      });
+
+      requestAnimationFrame(updateParallax);
+    }
+
+    requestAnimationFrame(updateParallax);
+
+    /* ----------------------------------------------------
+     * 3. INTERSECTION OBSERVER REVEAL ANIMATIONS
+     * ---------------------------------------------------- */
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+    /* ----------------------------------------------------
+     * 4. HOW SOLAR WORKS: INTERACTIVE STEP FLOW
+     * ---------------------------------------------------- */
+    const stepsData = [
+      {
+        num: '01',
+        title: 'Sunlight Arrives as Photons',
+        desc: 'Sunlight is made of tiny packets of electromagnetic energy called photons. When these photons strike the anti-reflective glass surface of a solar panel, they pass into the semiconductor layer beneath.'
+      },
+      {
+        num: '02',
+        title: 'Silicon Cell Absorbs Energy',
+        desc: 'Inside each silicon cell, two doped layers (n-type and p-type) form a p–n junction with a built-in electric field. When a photon hits a silicon atom with enough energy, it knocks an electron loose.'
+      },
+      {
+        num: '03',
+        title: 'Electrons Flow as Direct Current (DC)',
+        desc: 'The electric field pushes those freed electrons in one direction toward conductive metal contacts etched across the cell, creating a steady flow of Direct Current (DC) electricity.'
+      },
+      {
+        num: '04',
+        title: 'Inverter Converts DC to AC Power',
+        desc: 'Because homes and appliances run on Alternating Current (AC), a smart inverter rapidly transforms the DC power from your roof into clean, grid-synchronized AC electricity.'
+      },
+      {
+        num: '05',
+        title: 'Smart Home, Storage & Grid Exchange',
+        desc: 'Power immediately runs your home. Excess energy charges lithium-iron-phosphate home batteries for nighttime use or flows back into the utility grid for clean energy credits.'
+      }
+    ];
+
+    const stepBtns = document.querySelectorAll('.step-btn');
+    const flowNodes = document.querySelectorAll('.flow-node');
+    const stepNum = document.getElementById('step-num');
+    const stepTitle = document.getElementById('step-title');
+    const stepDesc = document.getElementById('step-desc');
+
+    function selectStep(index) {
+      const data = stepsData[index];
+      stepNum.textContent = data.num;
+      stepTitle.textContent = data.title;
+      stepDesc.textContent = data.desc;
+
+      stepBtns.forEach((btn, idx) => {
+        if (idx === index) {
+          btn.classList.add('border-amber-400/60', 'bg-amber-400/15', 'text-amber-200');
+          btn.classList.remove('border-white/10', 'bg-white/5', 'text-slate-300');
+        } else {
+          btn.classList.remove('border-amber-400/60', 'bg-amber-400/15', 'text-amber-200');
+          btn.classList.add('border-white/10', 'bg-white/5', 'text-slate-300');
+        }
+      });
+    }
+
+    stepBtns.forEach((btn) => btn.addEventListener('click', () => selectStep(Number(btn.dataset.step))));
+    flowNodes.forEach((node) => node.addEventListener('click', () => selectStep(Number(node.dataset.step))));
+
+    /* ----------------------------------------------------
+     * 5. ANATOMY OF A SOLAR PANEL: LAYER EXPLORER
+     * ---------------------------------------------------- */
+    const layersData = [
+      {
+        badge: 'LAYER 01 / 06',
+        title: 'Tempered Anti-Reflective Glass',
+        desc: 'The outer shield is engineered from low-iron tempered glass coated with an anti-reflective nano-layer. It lets over 91% of incoming photons through while defending the delicate cells beneath from hailstones, heavy snow, and windblown debris.',
+        role: 'Impact Armor & Light Capture',
+        stat: '~91.5% Light Transmission'
+      },
+      {
+        badge: 'LAYER 02 / 06',
+        title: 'Encapsulant (EVA Film)',
+        desc: 'Ethylene-Vinyl Acetate (EVA) sheets sandwich the solar cells like a crystal-clear gel. Laminated under heat and vacuum, they seal out humidity, absorb vibrations, and prevent yellowing over decades of intense UV exposure.',
+        role: 'Shock & Moisture Sealing',
+        stat: 'Zero-Air Hermetic Bond'
+      },
+      {
+        badge: 'LAYER 03 / 06',
+        title: 'Monocrystalline Silicon Cells',
+        desc: 'The beating heart of the module. Ultra-pure silicon wafers doped with phosphorus and boron convert incoming photons directly into flowing electrons via the photovoltaic effect.',
+        role: 'Energy Conversion Core',
+        stat: '20–23%+ Commercial Efficiency'
+      },
+      {
+        badge: 'LAYER 04 / 06',
+        title: 'Protective Back Sheet',
+        desc: 'A durable multi-layer polymer sheet on the underside provides critical electrical insulation, reflects stray light back into the cells for bonus efficiency, and blocks moisture ingress.',
+        role: 'Electrical Insulation',
+        stat: 'IP68 Weather Resistance'
+      },
+      {
+        badge: 'LAYER 05 / 06',
+        title: 'Anodized Aluminum Frame',
+        desc: 'Precision-extruded aluminum binds the laminate together with lightweight rigidity, preventing torsion during high winds while offering clean mounting channels for rooftops and trackers.',
+        role: 'Structural Rigidity',
+        stat: '5,400 Pa Snow Load Rated'
+      },
+      {
+        badge: 'LAYER 06 / 06',
+        title: 'Junction Box & Bypass Diodes',
+        desc: 'Mounted to the back of the panel, the sealed junction box routes electricity out via MC4 connectors. Built-in bypass diodes safely reroute current if one cell is shaded, preventing hotspots.',
+        role: 'Safe Power Output',
+        stat: 'Smart Shade Protection'
+      }
+    ];
+
+    const layerEls = document.querySelectorAll('.panel-layer');
+    const layerBadge = document.getElementById('layer-badge');
+    const layerTitle = document.getElementById('layer-title');
+    const layerDesc = document.getElementById('layer-desc');
+    const layerRole = document.getElementById('layer-role');
+    const layerStat = document.getElementById('layer-stat');
+
+    layerEls.forEach((el) => {
+      const activate = () => {
+        const idx = Number(el.dataset.layer);
+        const info = layersData[idx];
+        layerEls.forEach((l) => l.classList.remove('active'));
+        el.classList.add('active');
+        layerBadge.textContent = info.badge;
+        layerTitle.textContent = info.title;
+        layerDesc.textContent = info.desc;
+        layerRole.textContent = info.role;
+        layerStat.textContent = info.stat;
+      };
+      el.addEventListener('click', activate);
+      el.addEventListener('mouseenter', activate);
+    });
+
+    /* ----------------------------------------------------
+     * 6. INTERACTIVE SOLAR POTENTIAL ESTIMATOR
+     * ---------------------------------------------------- */
+    const sunInput = document.getElementById('sun-hours');
+    const countInput = document.getElementById('panel-count');
+    const effInput = document.getElementById('panel-eff');
+
+    const sunVal = document.getElementById('sun-hours-val');
+    const countVal = document.getElementById('panel-count-val');
+    const effVal = document.getElementById('panel-eff-val');
+
+    const outDaily = document.getElementById('out-daily');
+    const outSavings = document.getElementById('out-savings');
+    const outCo2 = document.getElementById('out-co2');
+    const outTrees = document.getElementById('out-trees');
+
+    function calculateSolar() {
+      const hours = parseFloat(sunInput.value);
+      const count = parseInt(countInput.value, 10);
+      const eff = parseInt(effInput.value, 10);
+
+      sunVal.textContent = `${hours.toFixed(1)} hrs`;
+      countVal.textContent = `${count} panels`;
+      effVal.textContent = `${eff}%`;
+
+      // Base 400W panel scaled against 21% baseline, with 0.85 system derate factor (inverter/wiring)
+      const kwSystem = (count * 0.4) * (eff / 21);
+      const dailyKwh = kwSystem * hours * 0.85;
+      const annualKwh = dailyKwh * 365;
+      const annualSavings = Math.round(annualKwh * 0.15);
+      const co2Tons = (annualKwh * 0.00042).toFixed(1);
+      const trees = Math.round(parseFloat(co2Tons) * 46);
+
+      outDaily.textContent = `${dailyKwh.toFixed(1)} kWh`;
+      outSavings.textContent = `$${annualSavings.toLocaleString()}`;
+      outCo2.textContent = `${co2Tons} tons`;
+      outTrees.textContent = `${trees}`;
+    }
+
+    sunInput.addEventListener('input', calculateSolar);
+    countInput.addEventListener('input', calculateSolar);
+    effInput.addEventListener('input', calculateSolar);
+    calculateSolar();
+  </script>
+</body>
+</html>
